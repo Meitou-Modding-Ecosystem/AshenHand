@@ -69,7 +69,7 @@ public sealed class AshenHandMod : IMod, IModDataPhase
 
     /// <summary>
     /// Thieves set out for a calm outpost once the player is rich enough and the outpost holds enough: 1 to 4 of them, unarmed, stealth 40 to
-    /// 60, martial arts 30 to 50.
+    /// 60, martial arts 30 to 50. In Rivalry Core's line they score <see cref="AshenHandSettings.ThiefScore"/> as their grudge.
     /// </summary>
     static Rule Thieves(AshenHandSettings settings) => new()
     {
@@ -80,6 +80,7 @@ public sealed class AshenHandMod : IMod, IModDataPhase
         Enabled = _ => settings.Thieves,
         ChancePerDay = _ => settings.ThiefChancePerDay,
         CooldownHours = _ => ThiefCooldownHours,
+        Grudge = (_, _) => settings.ThiefScore,
         Faction = (a, _) => a.Data.FactionIndex(AshenHandData.Faction),
         Args = (_, _) => new BehaviourArgs()
             .Set("template", AshenHandData.ThiefSquad)
