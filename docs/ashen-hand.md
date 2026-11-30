@@ -52,7 +52,8 @@ the game treats a FACTION record with only these two fields (Meitou reads absent
 ## Settings
 
 Mod settings page: Thieves, Hunters (switches), Hours between hit squads (72), Thieves from net worth (40000), Outpost holds at least (10000),
-Thief chance per day (0.2).
+Thief chance per day (0.2), Thieves' place in line (200: the thieves' grudge in Rivalry Core's "Who goes next" score, 0 to 1000; the
+order holds no grudge against an outpost, so without it any hit squad for a grudge went first; it is no grudge and sends no hunters).
 The rules read the settings object directly at each assessment.
 
 ## Installing and trying it
