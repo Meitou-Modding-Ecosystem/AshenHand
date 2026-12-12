@@ -1,3 +1,4 @@
+using GutenStructure.WhatsNew;
 using Meitou.Modding;
 using Rivalry;
 
@@ -48,7 +49,7 @@ public sealed class AshenHandMod : IMod, IModDataPhase
 
     public void Initialize(ModContext c)
     {
-        c.AddSettings(Settings);
+        WhatsNewWindow.Add(c, c.AddSettings(Settings));
         if (c.Data.Find(AshenHandData.Faction) is null) c.LogError("The order's records are missing: the data phase did not add them (see the log).");
 
         var rivalry = c.Dependency<IRivalryApi>(RivalryMod.Id) ?? throw new InvalidOperationException("The Ashen Hand needs Rivalry Core.");
