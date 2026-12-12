@@ -66,3 +66,9 @@ with `ashen.hand.thieves` (or `ashen.hand.hunters, <character name>`) starts eit
 **Verified** by `AshenHand.Tests` (synthetic data and worlds, no population system): the entry has a data phase; the built records (copied fields, the thief
 disarmed, no talk, squad counts), the file reading back as written, the thieves rule's two thresholds, the hunters rule's grudge.
 **Unknown**: everything in play; the data phase against the real game data.
+
+## What's new
+
+Once a world runs, when the mod is newer than the version the player last saw, the shared What's new window (GutenStructure
+docs/whats-new.md) lists each release since from `AshenHand/changes.json` (newest first). Its X, Esc or a click outside it closes it and keeps
+the version in the hidden setting `SeenVersion`. Each player-facing version bump adds an entry at the top.
