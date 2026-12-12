@@ -52,7 +52,8 @@ the game treats a FACTION record with only these two fields (Meitou reads absent
 ## Settings
 
 Mod settings page: Thieves, Hunters (switches), Hours between hit squads (72), Thieves from net worth (40000), Outpost holds at least (10000),
-Thief chance per day (0.2).
+Thief chance per day (0.2), Thieves' place in line (200: the thieves' grudge in Rivalry Core's "Who goes next" score, 0 to 1000; the
+order holds no grudge against an outpost, so without it any hit squad for a grudge went first; it is no grudge and sends no hunters).
 The rules read the settings object directly at each assessment.
 
 ## Installing and trying it
@@ -65,3 +66,9 @@ with `ashen.hand.thieves` (or `ashen.hand.hunters, <character name>`) starts eit
 **Verified** by `AshenHand.Tests` (synthetic data and worlds, no population system): the entry has a data phase; the built records (copied fields, the thief
 disarmed, no talk, squad counts), the file reading back as written, the thieves rule's two thresholds, the hunters rule's grudge.
 **Unknown**: everything in play; the data phase against the real game data.
+
+## What's new
+
+Once a world runs, when the mod is newer than the version the player last saw, the shared What's new window (GutenStructure
+docs/whats-new.md) lists each release since from `AshenHand/changes.json` (newest first). Its X, Esc or a click outside it closes it and keeps
+the version in the hidden setting `SeenVersion`. Each player-facing version bump adds an entry at the top.
