@@ -43,4 +43,23 @@ public sealed class AshenHandSettings
     /// </summary>
     [Setting("Thief chance per day", Min = 0, Max = 1, Step = 0.05)]
     public float ThiefChancePerDay { get; set; } = 0.2f;
+
+    /// <summary>
+    /// How thieves rank in Rivalry Core's line of hostile parties: like a grudge of this size (the order holds none against an outpost), so they
+    /// get a turn among hit squads sent for grudges. Not a grudge: it sends no hunters.
+    /// </summary>
+    [Setting("Thieves' place in line", Hint = "Thieves rank like a grudge this size against hit squads and raids; it sends no hunters.",
+        Min = 0, Max = 1000, Step = 25)]
+    public float ThiefScore { get; set; } = 200;
+
+    /// <summary>
+    /// The mod version whose What's new window the player closed ("" for none; GutenStructure docs/whats-new.md). Never shown in the menu.
+    /// </summary>
+    [Setting("What's new seen at", VisibleWhen = nameof(HideSeenVersion))]
+    public string SeenVersion { get; set; } = "";
+
+    /// <summary>
+    /// Always false: hides <see cref="SeenVersion"/> from the settings page.
+    /// </summary>
+    public bool HideSeenVersion => false;
 }

@@ -159,4 +159,23 @@ public class AshenHandTests
         Assess(world);
         Assert.Contains(system.History, l => l.StartsWith(AshenHandMod.HuntersRule + ": pursue:"));
     }
+
+    [Theory]
+    [InlineData(200, true)]
+    [InlineData(0, false)]
+    public void Thieves_rank_by_their_setting_against_a_hostile_party_with_a_grudge(float score, bool thievesFirst)
+    {
+        var (world, system, _) = Make(new AshenHandSettings { ThiefChancePerDay = float.MaxValue, ThiefScore = score });
+        world.RunTicks(2);
+        world.Player.Money = 45000;
+        system.Propose(new HostileCandidate("test.bounty", "Me", -1, 150, 0));
+
+        Assess(world);
+
+        // 200 less 24 for 12 h on the road beats the bounty's 150, so the thieves take the slot and the bounty waits (the test world has
+        // no population, so their start then fails); at 0 the bounty takes it and the thieves are not sent.
+        Assert.Equal(thievesFirst, system.History.Any(l => l.StartsWith(AshenHandMod.ThievesRule + ": burgle:")));
+        Assert.Equal(thievesFirst, system.Waiting.Any(w => w.Source == "test.bounty"));
+        Assert.Equal(!thievesFirst, system.Parties.Any(p => p.Source == "test.bounty"));
+    }
 }

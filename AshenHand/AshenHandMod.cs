@@ -1,3 +1,4 @@
+using GutenStructure.WhatsNew;
 using Meitou.Modding;
 using Rivalry;
 
@@ -48,7 +49,7 @@ public sealed class AshenHandMod : IMod, IModDataPhase
 
     public void Initialize(ModContext c)
     {
-        c.AddSettings(Settings);
+        WhatsNewWindow.Add(c, c.AddSettings(Settings));
         if (c.Data.Find(AshenHandData.Faction) is null) c.LogError("The order's records are missing: the data phase did not add them (see the log).");
 
         var rivalry = c.Dependency<IRivalryApi>(RivalryMod.Id) ?? throw new InvalidOperationException("The Ashen Hand needs Rivalry Core.");
@@ -69,7 +70,7 @@ public sealed class AshenHandMod : IMod, IModDataPhase
 
     /// <summary>
     /// Thieves set out for a calm outpost once the player is rich enough and the outpost holds enough: 1 to 4 of them, unarmed, stealth 40 to
-    /// 60, martial arts 30 to 50.
+    /// 60, martial arts 30 to 50. In Rivalry Core's line they score <see cref="AshenHandSettings.ThiefScore"/> as their grudge.
     /// </summary>
     static Rule Thieves(AshenHandSettings settings) => new()
     {
@@ -80,6 +81,7 @@ public sealed class AshenHandMod : IMod, IModDataPhase
         Enabled = _ => settings.Thieves,
         ChancePerDay = _ => settings.ThiefChancePerDay,
         CooldownHours = _ => ThiefCooldownHours,
+        Grudge = (_, _) => settings.ThiefScore,
         Faction = (a, _) => a.Data.FactionIndex(AshenHandData.Faction),
         Args = (_, _) => new BehaviourArgs()
             .Set("template", AshenHandData.ThiefSquad)
