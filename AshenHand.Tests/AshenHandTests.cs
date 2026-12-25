@@ -89,7 +89,7 @@ public class AshenHandTests
         Assert.Equal("14-a", Assert.Single(hunter.GetReferences("weapons")).TargetStringId);
 
         var thieves = SquadTemplate.From(db.Find(AshenHandData.ThiefSquad)!);
-        Assert.Equal(new RecordLink(AshenHandData.Thief, 1, 4, 0), Assert.Single(thieves.Squad));
+        Assert.Equal(new RecordLink(AshenHandData.Thief, 1, 3, 0), Assert.Single(thieves.Squad));
         Assert.Equal(AshenHandData.Faction, thieves.Faction);
     }
 
@@ -177,5 +177,42 @@ public class AshenHandTests
         Assert.Equal(thievesFirst, system.History.Any(l => l.StartsWith(AshenHandMod.ThievesRule + ": burgle:")));
         Assert.Equal(thievesFirst, system.Waiting.Any(w => w.Source == "test.bounty"));
         Assert.Equal(!thievesFirst, system.Parties.Any(p => p.Source == "test.bounty"));
+    }
+
+    /// <summary>
+    /// Keeps the rules a mod adds.
+    /// </summary>
+    sealed class Rules : IRivalryRegistry
+    {
+        public List<Rule> Added { get; } = [];
+
+        public void AddTownProbe(string name, Func<SimWorld, TownReport, double> read) { }
+
+        public void AddCharacterProbe(string name, Func<SimWorld, CharacterReport, double> read) { }
+
+        public void AddCondition(string name, Func<Assessment, RuleTarget, bool> test) { }
+
+        public void AddTarget(string name, Func<Assessment, IEnumerable<RuleTarget>> list) { }
+
+        public void AddBehaviour(IBehaviour behaviour) { }
+
+        public void AddRule(Rule rule) => Added.Add(rule);
+
+        public void AddDirector(IDirector director) { }
+
+        public void ExceedHostileCap(string source, int extra, string reason) { }
+    }
+
+    [Theory]
+    [InlineData(2)]
+    [InlineData(4)]
+    public void Thieves_come_as_the_settings_number_of_squads(int squads)
+    {
+        var rules = new Rules();
+        AshenHandMod.Register(rules, new AshenHandSettings { ThiefSquads = squads });
+
+        var thieves = rules.Added.Single(r => r.Name == AshenHandMod.ThievesRule);
+        Assert.Equal(squads, thieves.Args!(null!, new RuleTarget("town1")).Number("squads"));
+        Assert.Equal(2, new AshenHandSettings().ThiefSquads);
     }
 }
