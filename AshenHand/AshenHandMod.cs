@@ -69,8 +69,8 @@ public sealed class AshenHandMod : IMod, IModDataPhase
     }
 
     /// <summary>
-    /// Thieves set out for a calm outpost once the player is rich enough and the outpost holds enough: 1 to 4 of them, unarmed, stealth 40 to
-    /// 60, martial arts 30 to 50. In Rivalry Core's line they score <see cref="AshenHandSettings.ThiefScore"/> as their grudge.
+    /// Thieves set out for a calm outpost once the player is rich enough and the outpost holds enough: <see cref="AshenHandSettings.ThiefSquads"/>
+    /// squads of 1 to 3, each on its own (one seen fights alone), counted as one party; unarmed, stealth 40 to 60, martial arts 30 to 50. In Rivalry Core's line they score <see cref="AshenHandSettings.ThiefScore"/> as their grudge.
     /// </summary>
     static Rule Thieves(AshenHandSettings settings) => new()
     {
@@ -87,6 +87,7 @@ public sealed class AshenHandMod : IMod, IModDataPhase
             .Set("template", AshenHandData.ThiefSquad)
             .Set("evidence", AshenHandData.Ledger)
             .Set("goal", ThiefGoal)
+            .Set("squads", settings.ThiefSquads)
             .Set("stealthMin", 40)
             .Set("stealthMax", 60)
             .Set("martialArtsMin", 30)

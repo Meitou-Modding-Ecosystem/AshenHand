@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.3.8",
+    "lines": [
+      "Thieves now sneak for real: your people only spot them in their view cone, by the light and by their stealth against your Perception.",
+      "Mercenaries guarding your outpost watch for thieves too.",
+      "Thieves come as two small squads. A squad that is seen fights alone while the other keeps stealing."
+    ]
+  },
+  {
     "version": "0.3.7",
     "lines": [
       "Thieves take their place in the rivalry line again, so rivalry activity no longer stops.",

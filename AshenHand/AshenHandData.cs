@@ -19,6 +19,11 @@ public static class AshenHandData
     /// <summary>
     /// The record ids.
     /// </summary>
+    /// <summary>
+    /// How many thieves one thief squad has (the template's member range); provisional numbers.
+    /// </summary>
+    public const int ThievesMin = 1, ThievesMax = 3;
+
     public const string Faction = "1-" + FileName, Thief = "2-" + FileName, Hunter = "3-" + FileName, ThiefSquad = "4-" + FileName,
         HunterSquad = "5-" + FileName, Ledger = "6-" + FileName;
 
@@ -49,7 +54,7 @@ public static class AshenHandData
             FactionRecord(),
             Person(model, Thief, "Ashen Hand Thief", armed: false),
             Person(model, Hunter, "Ashen Hand Hunter", armed: true),
-            SquadRecord(ThiefSquad, "Ashen Hand thieves", Thief, 1, 4),
+            SquadRecord(ThiefSquad, "Ashen Hand thieves", Thief, ThievesMin, ThievesMax),
             SquadRecord(HunterSquad, "Ashen Hand hunters", Hunter, 3, 5),
             LedgerRecord(book)]);
         for (int k = 0; k < file.Records.Count; k++) file.Records[k].Id = k + 1;
