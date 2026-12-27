@@ -4,11 +4,11 @@
     {
       "id": "rivalry.core",
       "repo": "Meitou-Modding-Ecosystem/RivalryCore",
-      "tag": "rivalry-core-0.6.16-beta.521dfcf",
-      "asset": "RivalryCore-0.6.16-beta.521dfcf.zip",
-      "sha256": "8b306b10e6134512ae3a562e6de065c2ca884bef7ff96c78849d2fd7d430efdc",
+      "tag": "rivalry-core-0.6.16-beta.0383b8b",
+      "asset": "RivalryCore-0.6.16-beta.0383b8b.zip",
+      "sha256": "67c11bb5518a8a7620e8bfe871c4030b58a0549871c4992de6b86d256d840ad5",
       "folder": "RivalryCore",
-      "engine": "dd058fac92dc19dbb2b107a14afc1e6b38e27e0c"
+      "engine": "723f3febde1c5d820e9f74cceb6998ad8af7cb11"
     }
   ]
 }
