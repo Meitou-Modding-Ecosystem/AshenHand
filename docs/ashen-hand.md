@@ -16,7 +16,7 @@ A shadow order built on [Rivalry Core](https://github.com/Meitou-Modding-Ecosyst
 
 | Rule | Fires when | Does |
 | --- | --- | --- |
-| `ashen.hand.thieves` | a player outpost is calm, the player's net worth (`PlayerReport.Wealth`: cats, gear, stored goods, buildings) ≥ 40000 and the outpost holds ≥ 10000 (the player's cats + goods in its containers + what its people carry, worn gear aside); chance 0.2 a day; once per outpost per 72 h | `rivalry.burgle` with the thief squad: goal 1000 cats, stealth 40 to 60, martial arts 30 to 50 |
+| `ashen.hand.thieves` | a player outpost is calm, the player's net worth (`PlayerReport.Wealth`: cats, gear, stored goods, buildings) ≥ 40000 and the outpost holds ≥ 10000 (the player's cats + goods in its containers + what its people carry, worn gear aside); chance 0.2 a day; once per outpost per 72 h | `rivalry.burgle` with "Thief squads per visit" (2) thief squads, each on its own and together one party: goal 1000 cats each, stealth 40 to 60, martial arts 30 to 50 |
 | `ashen.hand.hunters` | the order's grudge against a standing player character ≥ Rivalry Core's `HuntThreshold` (60; a hit on one of its people adds 1, on a downed one 3, a kill 25); no hunter squad of the order out, the last one finished ≥ "Hours between hit squads" (72) ago; once per character per 48 h | `rivalry.pursue` with the hunter squad: melee attack, melee defence, strength and toughness 35 to 55, the order's names, lines and home (see "Hunters") |
 
 The player's cats are not in any container, so an outpost that holds only cats gives thieves nothing to take but pockets.
@@ -40,7 +40,7 @@ claimed) wipes the order's grudges.
 The records are added at load, in the mod's data phase (`AshenHandMod.EditData`, MeitouClient `docs/modding.md` "Data phase"), from the
 loaded game's own records, so nothing copied from the game ships: `AshenHand.mod` is empty and builds without the game. Record ids `<n>-AshenHand.mod`: 1 the faction (default relation 0, no roaming population), 2 the thief and 3 the hunter
 (copies of the game's CHARACTER `Dust Bandit`: every field and link but those whose list starts with `dialog`; `faction` the order; the
-thief also without `weapons` and `crossbows`), 4 the thief squad (`squad`: thief, 1 to 4) and 5 the hunter squad (hunter, 3 to 5). The squads
+thief also without `weapons` and `crossbows`), 4 the thief squad (`squad`: thief, 1 to 3) and 5 the hunter squad (hunter, 3 to 5). The squads
 have no AI package: Rivalry Core drives them. 6 the ledger: an ITEM copying every field and link of the game's ITEM "Books" (else the first
 ITEM by id with "book" in its name; with none, no look, 0.2 kg), with its own name and text, `stackable` 1, `value` 20, no trade item.
 
@@ -51,7 +51,7 @@ the game treats a FACTION record with only these two fields (Meitou reads absent
 
 ## Settings
 
-Mod settings page: Thieves, Hunters (switches), Hours between hit squads (72), Thieves from net worth (40000), Outpost holds at least (10000),
+Mod settings page: Thieves, Hunters (switches), Hours between hit squads (72), Thieves from net worth (40000), Outpost holds at least (10000), Thief squads per visit (1 to 4, 2),
 Thief chance per day (0.2), Thieves' place in line (200: the thieves' grudge in Rivalry Core's "Who goes next" score, 0 to 1000; the
 order holds no grudge against an outpost, so without it any hit squad for a grudge went first; it is no grudge and sends no hunters).
 The rules read the settings object directly at each assessment.

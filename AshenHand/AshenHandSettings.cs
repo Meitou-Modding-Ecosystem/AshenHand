@@ -45,6 +45,12 @@ public sealed class AshenHandSettings
     public float ThiefChancePerDay { get; set; } = 0.2f;
 
     /// <summary>
+    /// How many thief squads one visit sends; each steals and is seen on its own, and together they count as one hostile party.
+    /// </summary>
+    [Setting("Thief squads per visit", Hint = "Each squad steals on its own; a squad that is seen fights alone.", Min = 1, Max = 4, Step = 1)]
+    public int ThiefSquads { get; set; } = 2;
+
+    /// <summary>
     /// How thieves rank in Rivalry Core's line of hostile parties: like a grudge of this size (the order holds none against an outpost), so they
     /// get a turn among hit squads sent for grudges. Not a grudge: it sends no hunters.
     /// </summary>
